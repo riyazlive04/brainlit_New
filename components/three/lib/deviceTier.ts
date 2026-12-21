@@ -116,6 +116,16 @@ export function onSlowConnection(): boolean {
   return c.saveData === true || SLOW_CONNECTIONS.includes(c.effectiveType ?? "");
 }
 
+/**
+ * iPhone, iPod, or iPad - including iPadOS 13+, which reports itself as a Mac
+ * ("Macintosh" UA) and is told apart only by having a touch screen.
+ */
+function isAppleMobile(): boolean {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) return true;
+  return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+}
+
 export function detectDeviceTier(): DeviceTier {
   if (typeof window === "undefined") return "mid";
 
@@ -127,6 +137,13 @@ export function detectDeviceTier(): DeviceTier {
   const memory = (navigator as NavigatorWithMemory).deviceMemory ?? 4;
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   const width = window.innerWidth;
+
+  // WebKit on iOS/iPadOS reports a FAKE core count (2–4, whatever the chip) as
+  // an anti-fingerprinting measure, and has no deviceMemory. Left to the core
+  // check below, every iPhone and iPad - an A-series GPU that handles the
+  // character model easily - was classed `low` and never shown the real boy.
+  // Every browser on iOS is WebKit, so this covers Chrome on iPhone as well.
+  if (isAppleMobile()) return "mid";
 
   // deviceMemory is Chromium-only and rounded down to a power of two, so treat
   // it as a floor signal rather than a precise figure.
