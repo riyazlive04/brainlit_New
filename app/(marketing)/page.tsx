@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { PillarIcon } from "@/components/brand/PillarIcon";
-import { CinematicMount } from "@/components/three/CinematicMount";
+import { StoryVideo } from "@/components/sections/StoryVideo";
 import { WhyNow } from "@/components/sections/WhyNow";
 import { Comparison } from "@/components/sections/Comparison";
 import { Journey } from "@/components/sections/Journey";
@@ -29,33 +29,26 @@ export const metadata: Metadata = {
 /**
  * Homepage.
  *
- * The cinematic zone spans the first three screens. One fixed canvas
- * sits behind them at z-0 while the copy rides above at z-10; those sections
- * stay transparent so the scene shows through, and everything after is opaque
- * white, which is what hides the canvas for the rest of the page.
- *
  * ─────────────────────────────────────────────────────────────────────────────
- * THE HERO IS A FILM, AND THE COPY IS NOT WAITING FOR IT
+ * THE HERO: COPY ON THE LEFT, THE FILM ON THE RIGHT
  *
- * Five shots play across this zone as the visitor scrolls: a boy throws a paper
- * rocket, the camera moves to his eyeline, the rocket burns, and the embers
- * become the BrainLIT mark. See components/three/lib/shots.ts.
+ * The hero (headline, lead, both CTAs, trust facts) owns the first screen on
+ * the left half; StoryVideo plays the 49s "idea flies" film in the right half
+ * (below the copy on a phone). It autoplays muted, with a "Tap for sound"
+ * button.
+ * See components/sections/StoryVideo.tsx.
  *
- * The client's brief said the site content should "pop up" once the sequence
- * lands. It does — but the HERO is not part of what waits. Headline, lead, both
- * CTAs and the trust facts are all painted in the first viewport, before a
- * single frame of 3D has loaded, for two reasons that are not negotiable:
+ * Until Dec 2026 the hero sat over a scroll-driven three.js cinematic (later a
+ * scrubbed video). Both are gone; the film sits beside the copy, not behind
+ * it, because it carries its own captions and full-colour scenes.
+ *
+ * Two rules from that era still hold:
  *
  *   1. The lead paragraph is the LCP element. It is server-rendered text and it
- *      must stay that way. See the note in components/three/CinematicMount.tsx
- *      for what happened the last time 3D got in front of it.
+ *      must stay that way. StoryVideo requests nothing until the page has
+ *      loaded and the browser is idle — keep it that way.
  *   2. A large share of traffic arrives from an ad, on a phone, intending to
- *      book the webinar. Making that person scroll three screens of film before
- *      they can find a button is a conversion decision, not a design one.
- *
- * What arrives on the mark instead is the philosophy screen at the end of the
- * zone — the line the whole sequence has been building toward. That is the
- * "pop", and it lands on the one screen where it means something.
+ *      book the webinar. The CTA is in the first viewport, not after the film.
  * ─────────────────────────────────────────────────────────────────────────────
  *
  * ─────────────────────────────────────────────────────────────────────────────
@@ -173,52 +166,16 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* 500svh, up from 300, to HALVE the speed of the film.
-          ─────────────────────────────────────────────────────────────────────
-          THIS IS THE ONLY NUMBER THAT SETS THE PACE. ScrollTrigger runs this
-          zone `top top` -> `bottom bottom`, so progress is scroll position over
-          (zone height − viewport). Nothing inside the zone can change that: the
-          box has a height of its own and its children do not add to it. See the
-          note further down about the spacer that used to sit here.
+      {/* ----------------------------------------------------------- The hero
+          Two columns from lg: the copy on the left, the story film on the
+          right (where the 3D boy used to stand). On a phone they stack, copy
+          first, so the headline and CTA are still the first thing seen.
 
-          Measured at 1440x900:
-
-                        scrub      screens/shot   empty scroll
-              300svh    1800px     0.36–0.44      1.23 screens
-              500svh    3600px     0.72–0.88      3.23 screens
-
-          The cost is stated in that last column and it is the real trade: two
-          extra screens of nothing for a reader who does not care about the
-          animation. 500 rather than higher because the empty run grows one
-          screen for every 100svh added here, and past about three screens it
-          stops reading as a slow film and starts reading as a broken page.
-
-          `min-h` rather than `h`: the hero inside is `min-h-[100svh]` and can
-          outgrow a short phone viewport. With a fixed height that overflows;
-          with a minimum the zone grows, and a longer zone only makes the film
-          slower, which is the direction that is safe. */}
-      <div data-cinematic className="relative min-h-[500svh]">
-        <CinematicMount />
-
-        {/* ------------------------------------------------- Shot 1 · the boy
-            The hero copy, and the first frame of the film behind it.
-
-            One column, capped and left-aligned from lg, deliberately leaving
-            the right half of a desktop viewport empty. That empty half is the
-            composition — it is where the boy stands and where the rocket has
-            room to climb. The camera rig frames it explicitly; see the
-            `narrow` handling in components/three/Cinematic.tsx for how it
-            collapses on a phone, where he moves below the copy instead.
-
-            The static artwork that used to occupy this space is gone. Two
-            depictions of children on one screen, one of them animated, is one
-            too many.
-
-            `min-h` rather than `h`, because the stacked layout is taller than
-            a small phone viewport and must be allowed to grow. */}
-        <section className="relative z-10 flex min-h-[100svh] items-center">
+          `min-h` rather than `h`, because the stacked layout is taller than a
+          small phone viewport and must be allowed to grow. */}
+        <section className="relative flex min-h-[100svh] items-center bg-canvas-fallback">
           <Container size="wide" className="py-20 sm:py-24">
-            <div className="lg:max-w-[36rem] xl:max-w-[40rem]">
+            <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] 2xl:gap-16">
               <div className="text-center lg:text-left">
                 <p className="font-display text-xs font-semibold tracking-[0.22em] text-violet uppercase sm:text-sm">
                   AI Thinking Academy · Ages {SITE.ageRange.min}-
@@ -305,74 +262,27 @@ export default function HomePage() {
                   ))}
                 </ul>
               </div>
+
+              {/* The film, in the right half on desktop and under the copy on
+                  a phone. See components/sections/StoryVideo.tsx.
+
+                  Top-aligned with the HEADLINE, not centred on the column:
+                  pt-9 is the eyebrow line (20px) plus its mt-4 gap (16px)
+                  above the h1, so the film's top edge and the h1's cap line
+                  sit on one line. Centring left it floating between rows and,
+                  on short laptop screens, pushed its bottom off-screen. */}
+              <StoryVideo className="lg:pt-9" />
             </div>
           </Container>
         </section>
 
-        {/* Shots 2, 3 and 4 — the throw, the move to his eyeline, and the burn
-            — play across the rest of this zone with no copy over them, which is
-            the point: shot 3 puts the camera behind a child's eyes watching
-            something he made climb out of sight, and there is no sentence worth
-            putting on top of that.
-
-            There is deliberately no spacer element here. One used to sit in
-            this position and it did nothing: the zone is a fixed height, so its
-            children cannot lengthen the scroll the film is scrubbed against.
-            It bought no extra frames and cost a screen of scrolling.
-
-            The "homework is no longer the hard part" screen was removed earlier
-            at the client's request. Its argument is not lost — Why Now, just
-            below, makes the same case with more force and concrete detail. */}
-      </div>
-
       {/* ------------------------------------------------------ The philosophy
-          AFTER the cinematic, not inside it.
+          Straight after the film, which ends on "The child is the master. AI
+          is the tool." This is the same idea in the academy's own words, the
+          line the film has been building toward.
 
-          This used to be the last screen of the zone, and it was written for a
-          beat that no longer exists: "copy sits directly over the densest part
-          of the mark", back when the sequence ended with embers settling into
-          a logo. A settled logo is a background. What ends the sequence now is
-          an aeroplane flying into the viewer's face, and no scrim makes a
-          sentence readable over that — the two simply competed, and at the
-          moment the plane is largest the line was directly behind it.
-
-          Outside the zone it arrives when the film is over: the aircraft has
-          gone, the canvas has faded with the zone, and the line lands on a
-          clean page. It is the last thing said rather than a caption over the
-          last thing shown.
-
-          The zone keeps its own height, so the sequence still gets its full
-          scrub — moving this out costs the animation nothing.
-          `text-scrim` is left in place: harmless here, and still correct if the
-          copy is ever moved back over artwork. */}
-      {/* min-h 60svh, down from 90, and py-16 rather than py-24.
-          ─────────────────────────────────────────────────────────────────────
-          THIS IS ABOUT WHEN THE LINE ARRIVES, not how much room it has.
-
-          ScrollTrigger ends this zone `bottom bottom`, so progress reaches 1.0
-          when the zone's bottom edge reaches the viewport's bottom — which is
-          exactly the moment this section's top edge appears. The film and this
-          line are already structurally adjacent; nothing sits between them.
-
-          What the reader experienced as a gap was this section's own centring.
-          The copy is vertically centred in the block, so at 90svh it sat 323px
-          below the top edge and did not appear until well after the aeroplane
-          had gone. Measured at 1440x900: aircraft gone by scrollY 3450, copy
-          not entering frame until 3923.
-
-          Shrinking the block moves the copy up without moving the section. It
-          still fills most of a screen, which is what the beat needs — this is
-          the line the whole sequence builds to. Do not shrink it much further:
-          the heading runs to four lines at --text-h1 and needs the room. */}
-      {/* NO min-height on a phone, and that is FIX 3.
-          The film ends as this section's top edge appears — see the note above
-          — but the copy is centred inside the block, so a minimum height puts
-          empty space between the aeroplane leaving and the line arriving. In
-          portrait that read as about a second of blank gradient. Dropping the
-          minimum below sm lets the section be exactly as tall as its own copy,
-          which removes the padding without moving the section. Desktop keeps
-          the 60svh block: there the beat wants the room, and the copy is
-          already in frame during the pass. */}
+          (Notes on its sizing referred to the old scroll cinematic and were
+          removed with it; see git history before Dec 2026.) */}
       <section className="relative z-10 flex items-center sm:min-h-[60svh]">
         <Container size="narrow" className="py-10 text-center sm:py-16">
           <div className="relative">

@@ -268,8 +268,8 @@ export const CYLINDER_DEFAULTS = {
 
 /**
  * The portable entry point: `new LogoCylinder({ container, logos })` in any
- * page, React or not. The React Three Fiber version is in
- * components/three/LogoDrum.tsx and shares every calculation above.
+ * page, React or not. (A React Three Fiber version, LogoDrum, was removed with
+ * the 3D hero in Dec 2026; it is in git history.)
  */
 export class LogoCylinder {
   private opts: typeof CYLINDER_DEFAULTS & {

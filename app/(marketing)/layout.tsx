@@ -1,6 +1,5 @@
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SmoothScrollMount } from "@/components/providers/SmoothScrollMount";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 
@@ -23,7 +22,6 @@ export default function MarketingLayout({
         Skip to content
       </a>
 
-      <SmoothScrollMount />
       <SiteHeader />
 
       <main id="main" className="flex-1">

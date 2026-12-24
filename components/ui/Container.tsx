@@ -11,7 +11,9 @@ type ContainerProps = {
 const SIZES = {
   narrow: "max-w-2xl",
   default: "max-w-6xl",
-  wide: "max-w-7xl",
+  // Grows on 2xl screens (1536px+) so big monitors are not a narrow strip.
+  // Header, footer and every wide section share it, so they stay aligned.
+  wide: "max-w-7xl 2xl:max-w-[88rem]",
 } as const;
 
 export function Container({

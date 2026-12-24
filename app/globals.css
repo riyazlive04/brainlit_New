@@ -177,8 +177,8 @@ p {
   );
 }
 
-/* Static poster shown when WebGL is unavailable or the context is lost.
-   Without this the hero is a blank void on devices that refuse a context.
+/* The homepage hero's background (it used to sit behind the 3D canvas as its
+   fallback, hence the name).
 
    Light variant: the site is white, so the fallback is white with the faintest
    brand wash. Kept very low opacity — headline contrast beats decoration. */
