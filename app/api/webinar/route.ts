@@ -75,9 +75,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    const session = input.sessionId
-      ? { id: input.sessionId }
-      : await getNextWebinarSession();
+    const session: { id: string | null; title?: string; starts_at?: string } | null =
+      input.sessionId
+        ? { id: input.sessionId }
+        : await getNextWebinarSession();
 
     const { leadId, alreadyRegistered } = await registerForWebinar(
       input,
@@ -89,8 +90,10 @@ export async function POST(request: Request) {
       // column grant for it. It reaches the parent by email only, never through
       // the page.
       let joinUrl: string | null = null;
-      let title: string | null = null;
-      let startsAt: string | null = null;
+      // The code-scheduled session has no row, so its title and time come
+      // straight from the session itself. It has no join link to send.
+      let title: string | null = session?.title ?? null;
+      let startsAt: string | null = session?.starts_at ?? null;
 
       if (session?.id) {
         const { data } = await createAdminClient()
