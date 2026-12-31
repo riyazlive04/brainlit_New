@@ -126,6 +126,44 @@ export default async function WebinarPage() {
                 {WEBINAR_HERO.eyebrow}
               </p>
 
+              {/* The date leads, highlighted, so it is the first thing a parent
+                  sees on every screen size: above the testimonial on desktop
+                  and at the very top of the page on phones. */}
+              {session && (
+                <div className="mt-5 inline-flex max-w-full flex-wrap items-center gap-x-7 gap-y-3 rounded-2xl bg-brand-gradient px-6 py-4 text-white shadow-lg shadow-violet/25 ring-1 ring-white/20">
+                  <div>
+                    <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-spark uppercase">
+                      <span className="relative flex size-2" aria-hidden="true">
+                        <span className="absolute inline-flex size-full animate-ping rounded-full bg-spark opacity-75 motion-reduce:hidden" />
+                        <span className="relative inline-flex size-2 rounded-full bg-spark" />
+                      </span>
+                      Next live demo
+                    </p>
+                    <p className="mt-1 font-display text-lg font-semibold sm:text-xl">
+                      {formatSessionDate(session.starts_at)}
+                    </p>
+                  </div>
+                  <div className="h-10 w-px bg-white/25 max-sm:hidden" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-semibold tracking-[0.14em] text-white/75 uppercase">
+                      Time
+                    </p>
+                    <p className="mt-1 font-display text-lg font-semibold sm:text-xl">
+                      {formatSessionTime(session.starts_at)} IST
+                    </p>
+                  </div>
+                  <div className="h-10 w-px bg-white/25 max-sm:hidden" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-semibold tracking-[0.14em] text-white/75 uppercase">
+                      Length
+                    </p>
+                    <p className="mt-1 font-display text-lg font-semibold sm:text-xl">
+                      {session.duration_minutes} min
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <div className="mt-6">
                 <HeroTestimonial />
               </div>
@@ -156,34 +194,6 @@ export default async function WebinarPage() {
                 ))}
               </div>
 
-              {session && (
-                <div className="mt-8 inline-flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-mist bg-mist/25 px-6 py-4">
-                  <div>
-                    <p className="text-xs tracking-wide text-slate uppercase">
-                      Next live demo
-                    </p>
-                    <p className="mt-0.5 font-display font-semibold text-ink">
-                      {formatSessionDate(session.starts_at)}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs tracking-wide text-slate uppercase">
-                      Time
-                    </p>
-                    <p className="mt-0.5 font-display font-semibold text-ink">
-                      {formatSessionTime(session.starts_at)} IST
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs tracking-wide text-slate uppercase">
-                      Length
-                    </p>
-                    <p className="mt-0.5 font-display font-semibold text-ink">
-                      {session.duration_minutes} min
-                    </p>
-                  </div>
-                </div>
-              )}
 
               {/* On mobile the form is a long way down by now. Hidden on
                   desktop, where it is already in view and a button pointing at
