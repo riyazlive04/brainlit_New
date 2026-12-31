@@ -57,8 +57,9 @@
 }
 
 html {
-  /* Lenis drives scrolling; native smooth-scroll would fight it */
-  scroll-behavior: auto;
+  /* Smooth for in-page links such as the live demo page's "Reserve" buttons.
+     The reduced-motion block below turns it back off. */
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 

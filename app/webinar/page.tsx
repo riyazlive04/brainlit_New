@@ -7,6 +7,7 @@ import { WebinarForm } from "@/components/forms/WebinarForm";
 import { FaqPreview } from "@/components/sections/FaqPreview";
 import { HeroTestimonial } from "@/components/webinar/HeroTestimonial";
 import { MethodFlow } from "@/components/webinar/MethodFlow";
+import { MobileReserveBar } from "@/components/webinar/MobileReserveBar";
 import {
   WEBINAR_HERO,
   WEBINAR_CORE,
@@ -108,7 +109,7 @@ export default async function WebinarPage() {
         </Container>
       </header>
 
-      <main className="flex-1 bg-paper">
+      <main className="flex-1 bg-paper max-lg:pb-24">
         {/* ── 1. REAL PARENT PROOF, then the promise ──────────────────────
             The testimonial leads because it is the only thing on this page a
             parent has no reason to discount. Everything below it is BrainLIT
@@ -164,6 +165,18 @@ export default async function WebinarPage() {
                 </div>
               )}
 
+              {/* Phones: the form is far below, behind the testimonial and the
+                  copy, so the first screen carries a real button that takes
+                  the parent straight to it. Desktop already shows the form. */}
+              <a
+                id="reserve-top"
+                href="#register"
+                className="mt-4 flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-spark px-7 py-3.5 font-display text-base font-semibold text-ink shadow-md shadow-spark-deep/30 active:scale-[0.98] sm:w-auto sm:max-w-sm lg:hidden"
+              >
+                {WEBINAR_HERO.cta}
+                <span aria-hidden="true">↓</span>
+              </a>
+
               <div className="mt-6">
                 <HeroTestimonial />
               </div>
@@ -195,20 +208,14 @@ export default async function WebinarPage() {
               </div>
 
 
-              {/* On mobile the form is a long way down by now. Hidden on
-                  desktop, where it is already in view and a button pointing at
-                  it would be noise. */}
-              <a
-                href="#register"
-                className="mt-8 inline-flex rounded-full bg-brand-gradient px-7 py-3.5 font-display text-sm font-semibold text-white lg:hidden"
-              >
-                {WEBINAR_HERO.cta}
-              </a>
             </div>
 
             {/* The form keeps its place: second in the DOM, sticky on desktop.
                 A parent needs to know what they are signing up for first. */}
-            <div id="register" className="lg:sticky lg:top-8 lg:self-start">
+            <div
+              id="register"
+              className="scroll-mt-4 lg:sticky lg:top-8 lg:self-start"
+            >
               <WebinarForm sessionId={session?.id ?? null} />
             </div>
           </div>
@@ -439,6 +446,16 @@ export default async function WebinarPage() {
             </div>
           </Container>
         </section>
+        <MobileReserveBar
+          label={WEBINAR_HERO.cta}
+          when={
+            session
+              ? `${new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(new Date(session.starts_at))} · ${formatSessionTime(session.starts_at)}`
+              : null
+          }
+          topCtaId="reserve-top"
+          formId="register"
+        />
       </main>
 
       <footer className="border-t border-mist py-8">
