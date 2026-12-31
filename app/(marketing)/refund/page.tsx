@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Refund Policy",
   description:
-    "BrainLIT's refund and cancellation policy for paid programs. The free parent session requires no payment.",
+    "BrainLIT's refund and cancellation policy for paid programs. The free live demo session requires no payment.",
   alternates: { canonical: "/refund" },
 };
 
@@ -43,7 +43,7 @@ export default function RefundPage() {
           <p className="text-sm text-slate">Last updated: {EFFECTIVE_DATE}</p>
 
           <Prose className="mt-8">
-            <h2>The free parent session</h2>
+            <h2>The free live demo session</h2>
             <p>
               The introductory session for parents is free. There is nothing to
               pay and nothing to refund. You can stop attending at any point

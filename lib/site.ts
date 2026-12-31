@@ -59,7 +59,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/courses", label: "Programs" },
-  { href: "/webinar", label: "Free Webinar" },
+  { href: "/webinar", label: "Live Demo" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ] as const;

@@ -41,14 +41,14 @@ export function FinalCta() {
           </h2>
 
           <p className="mx-auto mt-7 max-w-xl text-[length:var(--text-lead)] leading-relaxed text-mist/75">
-            Start with the free session for parents. No pitch you have to sit
+            Start with the free live demo session for parents. No pitch you have to sit
             through - see how we teach thinking, ask what you want to ask, then
             decide.
           </p>
 
           <div className="mt-11 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href="/webinar" variant="spark" size="lg">
-              Reserve your free parent session
+              Book your free live demo
             </Button>
             {whatsapp && (
               <Button

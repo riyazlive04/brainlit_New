@@ -27,9 +27,9 @@ import {
 import { LEGAL_LINKS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Free session for parents",
+  title: "Free live demo session for parents",
   description:
-    "A free live session for parents: how to raise a child who thinks before they use AI. Ask us anything - no pitch to sit through.",
+    "A free live demo session for parents: how to raise a child who thinks before they use AI. Ask us anything - no pitch to sit through.",
   alternates: { canonical: "/webinar" },
   // Ad landing pages should not compete with the homepage for the same terms.
   robots: { index: false, follow: true },
@@ -139,7 +139,7 @@ export default async function WebinarPage() {
               </h1>
 
               <p className="mt-6 max-w-xl text-[length:var(--text-lead)] leading-relaxed text-slate">
-                A free session for parents of {SITE.ageRange.min}-
+                A free live demo session for parents of {SITE.ageRange.min}-
                 {SITE.ageRange.max} year olds. No pitch to sit through - bring
                 the questions you have actually been worrying about.
               </p>
@@ -160,7 +160,7 @@ export default async function WebinarPage() {
                 <div className="mt-8 inline-flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-mist bg-mist/25 px-6 py-4">
                   <div>
                     <p className="text-xs tracking-wide text-slate uppercase">
-                      Next session
+                      Next live demo
                     </p>
                     <p className="mt-0.5 font-display font-semibold text-ink">
                       {formatSessionDate(session.starts_at)}

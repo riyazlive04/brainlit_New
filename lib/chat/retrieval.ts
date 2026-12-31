@@ -400,7 +400,7 @@ const DOMAIN_WORDS = [
   "brainlit", "ai", "artificial", "intelligence", "chatgpt", "prompt",
   "child", "children", "kid", "kids", "son", "daughter", "student", "parent",
   "class", "classes", "course", "courses", "program", "programme", "batch",
-  "session", "sessions", "webinar", "workshop", "curriculum", "syllabus",
+  "session", "sessions", "webinar", "demo", "workshop", "curriculum", "syllabus",
   "teach", "teacher", "teachers", "tutor", "learn", "learning", "lesson",
   "homework", "project", "portfolio", "certificate", "school", "education",
   "fee", "fees", "cost", "price", "pricing", "payment", "refund", "discount",

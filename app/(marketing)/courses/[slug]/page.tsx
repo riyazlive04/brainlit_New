@@ -105,7 +105,7 @@ export default async function CourseDetailPage({
       >
         <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <Button href="/webinar" variant="spark" size="lg">
-            Join the free session first
+            Book a free live demo first
           </Button>
           <span className="font-display font-semibold text-ink">
             {formatPrice(course.price_inr)}
@@ -177,12 +177,12 @@ export default async function CourseDetailPage({
               Not sure if this is the right fit?
             </h2>
             <p className="mx-auto mt-3 max-w-md text-[0.975rem] leading-relaxed text-slate">
-              Come to the free parent session first. We will tell you honestly
+              Come to the free live demo session first. We will tell you honestly
               whether your child is ready for this one.
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button href="/webinar" variant="spark" size="lg">
-                Join the free session
+                Book a free live demo
               </Button>
               {whatsapp && (
                 <Button href={whatsapp} external variant="outline" size="lg">

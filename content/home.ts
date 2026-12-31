@@ -173,7 +173,7 @@ export type JourneyStage = {
 
 export const JOURNEY: JourneyStage[] = [
   { title: "You", body: "A parent wondering what AI is doing to their child's thinking." },
-  { title: "Free parent session", body: "Live, no pitch. You see how we teach and ask what you want." },
+  { title: "Free live demo session", body: "Live, no pitch. You see how we teach and ask what you want." },
   { title: "Enrolment", body: "Grouped by age and readiness. We will say if it is worth waiting a year." },
   { title: "Weekly live classes", body: "Small batches, taught through discussion and argument." },
   { title: "Projects", body: "Real work, scoped and built by your child." },
@@ -186,7 +186,7 @@ export const JOURNEY: JourneyStage[] = [
 
 /** What a parent actually gets for the hour — the answer to "what's the catch". */
 export const WEBINAR_VALUE = {
-  eyebrow: "The free parent session",
+  eyebrow: "The free live demo session",
   heading: "One hour, for parents, about the thing nobody has explained yet.",
   intro:
     "Not a demo class for your child and not a sales presentation you have to sit through. It is a conversation for you.",
@@ -220,7 +220,7 @@ export const PRICING = {
   unit: null as string | null,
   hasInstalments: false,
   hasScholarships: false,
-  note: "Fees depend on the program and age group. We go through them at the end of the free parent session, so you can hear how we teach before you think about cost.",
+  note: "Fees depend on the program and age group. We go through them at the end of the free live demo session, so you can hear how we teach before you think about cost.",
 } as const;
 
 /* ═════════════════════════════════════════════════════ Proof / stats ══ */
@@ -773,7 +773,7 @@ export const COMMUNITY = {
   benefits: [
     "Conversations with parents facing the same questions",
     "Plain-language updates when something in AI actually matters",
-    "Reminders before each free session",
+    "Reminders before each live demo session",
     "Guides and reading, shared as we write them",
   ],
 } as const;
@@ -893,7 +893,7 @@ export const FAQS: Faq[] = [
     category: "Your child",
     question: "My child is older or younger than the range. Can they still join?",
     answer:
-      "Come to the free parent session and ask. Readiness matters more than the birthday, and we would rather say honestly that a year's wait would serve your child better than take an enrolment that will not work.",
+      "Come to the free live demo session and ask. Readiness matters more than the birthday, and we would rather say honestly that a year's wait would serve your child better than take an enrolment that will not work.",
   },
   {
     category: "Your child",
@@ -925,7 +925,7 @@ export const FAQS: Faq[] = [
     category: "How classes run",
     question: "Do parents need to sit in?",
     answer:
-      "No, and mostly it is better if you do not - children argue more freely without an audience. The free session is the one built for you, and we will tell you what to look for at home afterwards.",
+      "No, and mostly it is better if you do not - children argue more freely without an audience. The free live demo session is the one built for you, and we will tell you what to look for at home afterwards.",
   },
   {
     category: "How classes run",
@@ -945,11 +945,11 @@ export const FAQS: Faq[] = [
     category: "Fees and refunds",
     question: "How much does it cost?",
     answer:
-      "Fees depend on the program and age group, and we go through them at the end of the free parent session - after you have seen how we teach rather than before. If you would rather know first, message us and we will tell you.",
+      "Fees depend on the program and age group, and we go through them at the end of the free live demo session - after you have seen how we teach rather than before. If you would rather know first, message us and we will tell you.",
   },
   {
     category: "Fees and refunds",
-    question: "Is the parent session really free?",
+    question: "Is the live demo session really free?",
     answer:
       "Yes, and there is no obligation attached. The program walkthrough is at the end precisely so you can leave before it if you have what you came for.",
   },

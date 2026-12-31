@@ -43,7 +43,7 @@ export default function NotFound() {
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button href="/webinar" variant="spark" size="lg">
-            Join the free webinar
+            Book a free live demo
           </Button>
           <Button href="/" variant="outline" size="lg">
             Go to the homepage

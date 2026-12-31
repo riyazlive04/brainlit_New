@@ -110,11 +110,11 @@ export default function AboutPage() {
               Come and judge for yourself.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-slate">
-              The free parent session is the fastest way to work out whether any
+              The free live demo session is the fastest way to work out whether any
               of this is right for your child.
             </p>
             <Button href="/webinar" variant="spark" size="lg" className="mt-9">
-              Join the free session
+              Book a free live demo
             </Button>
           </Reveal>
         </Container>

@@ -110,7 +110,7 @@ export default function ContactPage() {
                   Thinking about enrolling?
                 </h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-slate">
-                  The free parent session answers most questions better than we
+                  The free live demo session answers most questions better than we
                   can over email - and there is nothing to sit through.
                 </p>
                 <a

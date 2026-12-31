@@ -26,7 +26,7 @@ import type { Faq } from "@/content/home";
 /* ══════════════════════════════════════════ 1. Hero — parent proof ══ */
 
 export const WEBINAR_HERO = {
-  eyebrow: "Free · Live online · For parents",
+  eyebrow: "Free live demo · Online · For parents",
 
   /** Sits above the video. */
   proofLabel: "Real parent experience",
@@ -289,7 +289,7 @@ export const WEBINAR_FAQS: Faq[] = [
   },
   {
     category: "The approach",
-    question: "What will I learn from the webinar?",
+    question: "What will I learn from the live demo session?",
     answer:
       "What AI literacy actually means for a child, how to spot the difference between using AI to learn and using it to avoid thinking, how AI can work as a learning partner, and which skills your child should begin developing now.",
   },
@@ -313,7 +313,7 @@ export const WEBINAR_FINAL_CTA = {
  * and the form was offering ages the copy does not serve.
  *
  * Understand what this costs: a parent of a nine-year-old can no longer
- * register here. The site-wide FAQ answer "Come to the free parent session and
+ * register here. The site-wide FAQ answer "Come to the free live demo session and
  * ask" is still true of BrainLIT but is no longer true of THIS FORM, which is
  * why that question is not in WEBINAR_FAQS above. If you would rather keep
  * those registrations, widen this back out and say so in the copy.

@@ -229,7 +229,7 @@ export default function HomePage() {
 
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
                   <Button href="/webinar" variant="spark" size="lg">
-                    Join the free webinar
+                    Book a free live demo
                   </Button>
                   <Button href="/courses" variant="outline" size="lg">
                     Explore programs

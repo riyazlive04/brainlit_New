@@ -213,14 +213,14 @@ export default async function CoursesPage() {
                 Program dates and fees are being finalised.
               </h2>
               <p className="mt-4 text-[1.0125rem] leading-relaxed text-slate">
-                The next batch is being scheduled now. The free parent session
+                The next batch is being scheduled now. The free live demo session
                 is where we walk through exactly what is taught, how long it
                 runs and what it costs - and you can ask whatever you like
                 before deciding anything.
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Button href="/webinar" variant="spark" size="lg">
-                  Join the free session
+                  Book a free live demo
                 </Button>
                 {whatsapp && (
                   <Button href={whatsapp} external variant="outline" size="lg">

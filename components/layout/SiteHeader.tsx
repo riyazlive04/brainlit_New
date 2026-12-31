@@ -125,7 +125,7 @@ export function SiteHeader() {
           {showCta && (
             <span className="hidden lg:inline-flex">
               <Button href="/webinar" variant="spark" size="sm">
-                Join free webinar
+                Book a free live demo
               </Button>
             </span>
           )}
@@ -196,7 +196,7 @@ export function SiteHeader() {
           ))}
           {showCta && (
             <Button href="/webinar" variant="spark" size="md" className="mt-2 w-full">
-              Join free webinar
+              Book a free live demo
             </Button>
           )}
         </Container>

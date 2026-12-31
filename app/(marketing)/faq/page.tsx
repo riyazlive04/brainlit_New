@@ -40,7 +40,7 @@ export default function FaqPage() {
       <PageHeader
         eyebrow="Questions"
         title="The things parents actually ask."
-        lead="If yours is not here, ask it at the free session - or message us."
+        lead="If yours is not here, ask it at the free live demo - or message us."
         breadcrumbs={[{ label: "FAQ" }]}
       />
 
@@ -95,12 +95,12 @@ export default function FaqPage() {
               Still not sure?
             </h2>
             <p className="mx-auto mt-3 max-w-md text-[0.975rem] leading-relaxed text-slate">
-              Come to the free parent session and ask us directly. We would
+              Come to the free live demo session and ask us directly. We would
               rather answer a hard question than have you enrol on a hunch.
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button href="/webinar" variant="spark" size="lg">
-                Join the free session
+                Book a free live demo
               </Button>
               <Button href="/contact" variant="outline" size="lg">
                 Ask us directly

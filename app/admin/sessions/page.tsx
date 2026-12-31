@@ -19,7 +19,7 @@ import {
 } from "@/components/admin/AdminUI";
 
 
-export const metadata: Metadata = { title: "Webinars" };
+export const metadata: Metadata = { title: "Live demo sessions" };
 export const dynamic = "force-dynamic";
 
 /**
@@ -62,9 +62,9 @@ export default async function SessionsPage() {
   return (
     <>
       <AdminPageHeader
-        title="Webinars"
+        title="Live demo sessions"
         badge={sessions?.length ? undefined : "none scheduled"}
-        description="The soonest active session in the future is the one shown on the public webinar page. If there is none, that page shows no date at all."
+        description="The soonest active session in the future is the one shown on the public live demo page. If there is none, that page shows no date at all."
       />
 
       {!sessions?.length && (
@@ -87,7 +87,7 @@ export default async function SessionsPage() {
             label="Title"
             name="title"
             required
-            placeholder="Free parent session: thinking before AI"
+            placeholder="Free live demo session: thinking before AI"
             className="sm:col-span-2"
           />
           <AdminField
@@ -186,7 +186,7 @@ export default async function SessionsPage() {
         ) : (
           <AdminEmpty
             title="No sessions scheduled"
-            description="Add one above and the public webinar page starts showing a real date and time."
+            description="Add one above and the public live demo page starts showing a real date and time."
           />
         )}
       </div>

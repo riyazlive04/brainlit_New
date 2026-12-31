@@ -145,7 +145,7 @@ export default async function AdminOverview() {
 
             <div>
               <h2 className="font-display font-semibold text-ink">
-                {nextSession ? "Next webinar" : "No upcoming webinar"}
+                {nextSession ? "Next live demo" : "No upcoming live demo"}
               </h2>
               <p className="mt-1 text-[0.925rem] leading-relaxed text-slate">
                 {nextSession ? (
@@ -157,7 +157,7 @@ export default async function AdminOverview() {
                     {formatSessionTime(nextSession.starts_at)} IST
                   </>
                 ) : (
-                  "The webinar page is showing no date to visitors. Anyone arriving from an ad sees a form with nothing to register for."
+                  "The live demo page is showing no date to visitors. Anyone arriving from an ad sees a form with nothing to register for."
                 )}
               </p>
             </div>

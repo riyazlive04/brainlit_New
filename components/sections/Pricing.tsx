@@ -86,7 +86,7 @@ export function Pricing() {
 
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href="/webinar" variant="spark">
-              Join the free session
+              Book a free live demo
             </Button>
             <Button href="/contact" variant="outline">
               Ask about fees

@@ -57,7 +57,7 @@ export async function sendWebinarConfirmation({
   const lines = [
     `Hi ${parentName},`,
     "",
-    `You're registered for the free ${SITE.name} session for parents.`,
+    `You're registered for the free ${SITE.name} live demo session for parents.`,
     when ? `\nWhen: ${when} (IST)` : "",
     sessionTitle ? `Session: ${sessionTitle}` : "",
     joinUrl ? `\nJoin here: ${joinUrl}` : "\nWe'll email your join link before the session.",
@@ -72,7 +72,7 @@ export async function sendWebinarConfirmation({
     const { error } = await resend.emails.send({
       from: fromEmail,
       to,
-      subject: `You're registered - free ${SITE.name} session for parents`,
+      subject: `You're registered - free ${SITE.name} live demo session for parents`,
       text: lines.join("\n"),
     });
 
